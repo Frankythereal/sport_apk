@@ -202,6 +202,9 @@ fun TrainingScreen(onSaved: (String) -> Unit) {
                 }
             }
 
+            // ---------- Morgensport ----------
+            Appear(idx++) { MorningTile() }
+
             // ---------- Letzte Trainings ----------
             val recent = sessions.take(10)
             if (recent.isNotEmpty()) {

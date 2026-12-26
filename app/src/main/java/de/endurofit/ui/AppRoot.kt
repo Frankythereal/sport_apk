@@ -157,6 +157,7 @@ fun AppRoot() {
     }
 
     ExerciseHost()
+    MorningHost()
 
     fitResult?.let { r ->
         FitResultDialog(

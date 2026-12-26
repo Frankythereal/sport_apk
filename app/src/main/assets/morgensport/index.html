@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Morgensport 15 Minuten</title>
+<meta name="claude:search" content="Ein Calisthenics-Trainer auf Deutsch für 15 Minuten am Morgen ohne Geräte. Neun Felder zeigen gleichzeitig eine 3D-Figur, die die Übungen vormacht, jeweils mit Sätzen und Wiederholungen; arbeitende Muskeln leuchten mint. Start öffnet jede Übung groß mit Countdown, Satzanzeige, Pausen und Signaltönen. Schwarz, dunkles Petrol und Mint. Auch: Workout-Timer, Intervall-Timer, Bodyweight-Training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:'Space Grotesk';src:url(space_grotesk.ttf);font-weight:300 700}@font-face{font-family:'Space Mono';src:url(space_mono.ttf);font-weight:400}@font-face{font-family:'Space Mono';src:url(space_mono_bold.ttf);font-weight:700}</style>
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f2f5f4;--mut:#8fa39f;--mint:#59ebd8;--pan:#0a1715;--hi:#0f2a26;--st:#1d3833;--mono:'Space Mono',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;line-height:1.1;letter-spacing:-.01em}h1,section>h2{text-transform:uppercase}h2{font-size:clamp(26px,4vw,36px)}
+section{padding:clamp(20px,3.4vw,44px) max(4vw,16px)}section>*{max-width:1080px;margin-inline:auto}
+button{font:600 16px 'Space Grotesk',system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:2px;border:0;border-bottom:2px solid var(--mint);background:var(--hi);color:var(--mint);cursor:pointer}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:hover{background:#163a34}.main,button[aria-pressed=true]{background:var(--mint);color:#000}.main:hover,button[aria-pressed=true]:hover{background:#86f2e4}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<style>
+#top{padding-top:18px}
+#head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}#x{display:none;min-width:46px;padding:0}.app #x{display:block;margin-left:auto}.app #head .row{flex:1 1 auto}
+h1{font-size:clamp(28px,4.6vw,44px)}
+#wrap{display:grid;gap:18px 32px;align-items:center}
+#stage{position:relative;width:100%;margin-inline:auto;border-radius:4px;border:1px solid var(--st);background:var(--pan);overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.grid #stage{aspect-ratio:9/11.4;max-width:min(100%,calc((100vh - 110px)*.79),860px);min-width:min(100%,430px)}
+.one #wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.one #stage{aspect-ratio:4/5;max-height:76vh}.one #wrap{align-items:start}.row:not(:has(>button:not([hidden]))){display:none}
+#cells{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+#cells button{all:unset;cursor:pointer;display:flex;justify-content:flex-start;align-items:flex-start;padding:5px;position:relative;box-shadow:0 0 0 .5px var(--st)}
+#cells button:focus-visible{outline:4px solid var(--mint);outline-offset:-4px}
+#cells b{padding:2px 6px;font:700 clamp(16px,2.8vw,24px)/1.2 var(--mono);letter-spacing:-.05em;color:var(--mint)}#cells span{position:absolute;left:11px;right:6px;bottom:7px;font-size:14px;font-weight:600;line-height:1.2}@media(max-width:480px){#cells span{font-size:13px;left:8px}}#cells button:hover{background:#59ebd814}
+#phase{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}.rest #clock{color:var(--mint)}#dots{display:flex;gap:6px;margin:10px 0 0;height:8px}#dots i{width:34px;background:var(--st)}#dots i.f{background:#2e8a7b}#dots i.a{background:var(--mint)}#mus{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-weight:600}#mus span::before{content:'';display:inline-block;width:10px;height:10px;background:var(--mint);margin-right:7px}#nxt{color:var(--mut);margin-top:10px}#clock{font-size:clamp(76px,13vw,148px);font-weight:400;font-family:var(--mono);letter-spacing:-.07em;line-height:1}
+#cue{margin:12px 0 6px;max-width:44ch}#easy{color:var(--mut);max-width:44ch}
+#bar{display:flex;gap:2px;margin-top:18px}#bar i{height:6px;background:var(--st);overflow:hidden}#bar b{display:block;height:100%;width:0;background:var(--mint)}
+#left{margin-top:6px;color:var(--mut)}#hr{font:700 22px var(--mono);color:#ff6b6b;position:absolute;right:14px;top:10px;margin:0}
+@media(max-width:640px){.one #wrap{grid-template-columns:minmax(0,1fr);gap:10px}.one #stage{aspect-ratio:1/1;max-height:48vh}#clock{font-size:80px}.one h1{display:none}.one #head{margin-bottom:8px;flex-wrap:nowrap}.one #head button{padding:0 12px;white-space:nowrap}#info button{padding:0 13px}}
+</style>
+<section id="top" class="grid"><div id="head"><h1>Morgensport</h1><div class="row"><button id="start" class="main">Training starten</button><button id="back" hidden>Alle Übungen</button><button id="x" aria-label="Schließen">✕</button></div></div>
+<div id="wrap"><div id="stage"><canvas id="cv" role="img" aria-label="3D-Figur macht die Übungen vor"></canvas><p id="hr" hidden></p><div id="cells"></div></div>
+<div id="info" hidden><p id="phase"></p><div id="clock"></div><h2 id="name"></h2><div id="dots" aria-hidden="true"></div><div class="row" style="margin-top:12px"><button id="go" class="main">Pause</button><button id="prev">Zurück</button><button id="next">Weiter</button><button id="snd">Ton an</button></div><p id="cue"></p><p id="easy"></p><div id="mus"></div><p id="nxt"></p>
+</div></div>
+<p id="orig" style="margin-top:12px"><a href="https://www.youtube.com/shorts/MNeya_4F4N4" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">Originalvideo auf YouTube ansehen</a></p><div id="prog" hidden><div id="bar" aria-hidden="true"></div><p id="left"></p></div></section>
+<section style="padding-top:4px"><h2>Deine Stufe</h2><div class="row" id="lv" style="margin-top:14px"></div><p id="lvt" style="margin-top:12px;max-width:66ch"></p></section>
+<style>#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}#list h3{font-size:19px;line-height:1.25;margin-bottom:4px}#list article{border:1px solid var(--st);border-radius:4px;background:var(--pan);padding:14px 16px}#list strong{font:700 20px var(--mono);letter-spacing:-.04em;color:var(--mint)}#list p+p{color:var(--mut);margin-top:4px}#list em{font-style:normal;color:var(--mut)}
+#tips{background:var(--pan);border-top:1px solid var(--st)}#tips p{color:var(--mut)}#tips .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px;margin-top:18px}</style>
+<section style="padding-top:4px"><h2>So geht jede Übung</h2><div id="list"></div></section>
+<section id="tips"><h2>Sauber vor schnell</h2><div class="c">
+<div><h3>So laufen die 15 Minuten</h3><p>1:15 Aufwärmen, dann alle neun Felder der Reihe nach mit ihren Sätzen, am Ende 55 Sekunden Dehnen.</p></div>
+<div><h3>Die Wiederholungen</h3><p>Die Zahlen aus dem Video sind das Ziel, nicht der Start. Zusammen sind es 490, das passt sauber nicht in 15 Minuten. Die Uhr gibt den Takt vor, du machst so viele, wie mit guter Technik gehen.</p></div>
+<div><h3>Wann du aufhörst</h3><p>Muskelbrennen ist normal. Bei stechendem Schmerz, Schwindel oder Druck in der Brust brichst du ab und lässt es ärztlich abklären.</p></div></div></section>
+<script src="body.js"></script><script src="figur.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const N={
+lunge:['Ausfallschritt mit Knieheben','Großer Schritt nach hinten, hinteres Knie fast bis zum Boden. Dann kraftvoll hoch und dasselbe Knie vor den Bauch ziehen. Im zweiten Satz die andere Seite.','kleinerer Schritt, eine Hand an der Wand.'],
+walk:['Vorlaufen mit Liegestütz','Hände zum Boden, nach vorn laufen bis in den Stütz, ein Liegestütz, zurücklaufen und aufrichten. Bauch fest, Rücken gerade.','Liegestütz auf den Knien oder weglassen.'],
+dive:['Herabschauender Hund zum Liegestütz','Po hoch, Körper wie ein umgedrehtes V. Nach vorn in den Stütz gleiten, Brust senken, hochdrücken, Po wieder hoch.','nur vom V in den Stütz und zurück.'],
+rdl:['Standwaage mit Fußtipp','Auf einem Bein vorbeugen, das andere geht gestreckt nach hinten. Hände Richtung Fuß, Standknie leicht gebeugt. Seiten abwechseln.','nur bis zum Schienbein greifen.'],
+squat:['Kniebeuge mit Knieheben','Hände an den Kopf, tief in die Kniebeuge, Fersen am Boden. Beim Hochkommen ein Knie heben und den Gegenellbogen dazudrehen.','halb so tief, Knie nur bis Hüfthöhe.'],
+bear:['Bärenstand mit Fußtipp','Vierfüßler, Knie schweben knapp über dem Boden. Po hochdrücken und mit einer Hand zum gegenüberliegenden Fuß greifen. Seiten abwechseln.','nur bis zum Knie greifen.'],
+march:['Marschieren','Locker auf der Stelle, Knie hoch, Arme schwingen mit. Ruhig atmen.'],
+roll:['Strecken und vorbeugen','Arme weit nach oben strecken, dann langsam nach vorn abrollen. Knie dürfen weich bleiben.'],
+hip:['Hüftbeuger dehnen','Hinteres Knie am Boden, Becken sanft nach vorn schieben und halten. Nach der Hälfte die Seite wechseln.'],
+stretch:['Herabschauenden Hund halten','Po hoch, Rücken lang, Fersen abwechselnd Richtung Boden ziehen. Tief ausatmen.']};
+const KN={lunge:'Ausfallschritt',walk:'Vorlaufen',dive:'Hund + Stütz',rdl:'Standwaage',squat:'Kniebeuge',bear:'Bärenstand'};
+/* Neun Felder wie im Video: Übung, Sätze, Wiederholungen */
+const G=[['lunge',2,30],['walk',3,20],['dive',2,15],['rdl',3,25],['squat',2,35],['bear',3,15],['walk',2,30],['rdl',3,20],['squat',2,15]];
+$('cells').innerHTML=G.map(([k,s,r],n)=>`<button data-n="${n}" aria-label="${N[k][0]}, ${s} mal ${r}, groß ansehen"><b>${s}×${r}</b><span>${KN[k]}</span></button>`).join('');
+$('list').innerHTML=[...new Set(G.map(g=>g[0]))].map(k=>`<article><strong>${G.filter(g=>g[0]==k).map(g=>g[1]+'×'+g[2]).join(' und ')}</strong><h3>${N[k][0]}</h3><em>${UEBMUSKEL[k].map(m=>MUSKEL[m]).join(', ')}</em><p>${N[k][1]}</p><p>Leichter: ${N[k][2]}</p></article>`).join('');
+
+const LV=[['Einstieg',20,'Fang hier an. Wenn du eine Woche lang alle Sätze sauber durchhältst, geh auf Normal.'],['Normal',25,'Für alle, die den Einstieg bis zum letzten Feld ohne Einbruch schaffen.'],['Stark',30,'Kaum Pause. Erst nehmen, wenn die Technik auch müde noch stimmt.']];
+/* In der App EnduroFit: Puls anzeigen, Training speichern, Stand merken */
+const app=window.EnduroFit;let act=0,saved=0;
+let lv=0,seg=[],i=0,el=0,run=false,one=false,look=null,done=false,last=0,snd=true,ac=null,bip='',lock=null;
+try{lv=Math.max(0,Math.min(2,+localStorage.getItem('ms-stufe')||0))}catch(e){}
+function build(){const w=LV[lv][1];seg=[{k:'march',d:40,p:'Aufwärmen'},{k:'roll',d:35,p:'Aufwärmen'}];
+ G.forEach(([k,s,r],n)=>{for(let q=1;q<=s;q++){const nx=q<s?k:G[n+1]?.[0]||'hip';
+  seg.push({k,d:w,q,s,p:`Feld ${n+1} von 9, Satz ${q} von ${s}, Ziel ${r}`,m:k=='lunge'&&q==2?-1:1});
+  seg.push({k:nx,d:35-w,q:q<s?q+1:1,s:q<s?s:G[n+1]?.[1]||0,p:q<s?`Pause, gleich Satz ${q+1}`:'Pause, gleich kommt',z:1,m:k=='lunge'&&q==1?-1:1})}});
+ seg.push({k:'hip',d:30,p:'Dehnen',sw:1},{k:'stretch',d:25,p:'Dehnen'});
+ $('bar').innerHTML=seg.map(s=>`<i style="flex:${s.d}"><b></b></i>`).join('');
+ $('lv').innerHTML=LV.map((l,n)=>`<button data-n="${n}" aria-pressed="${n==lv}">${l[0]}: ${l[1]} s Arbeit, ${35-l[1]} s Pause</button>`).join('');$('lvt').textContent=LV[lv][2]}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
+const html=(id,t)=>{const e=$(id);if(e._h!==t){e._h=t;e.innerHTML=t}};
+const cur=()=>look!=null?{k:G[look][0],m:1}:{k:seg[i].k,m:seg[i].sw&&el>=seg[i].d/2?-1:seg[i].m||1};
+function show(){$('top').className=(one?'one':'grid')+(app?' app':'');$('info').hidden=!one;$('back').hidden=!one;$('cells').hidden=one;$('start').hidden=one&&look==null;$('prog').hidden=!one||look!=null;
+ set('start',i||el?'Training fortsetzen':'Training starten');if(!one)return;
+ const ck=cur().k,n=N[ck],v=look!=null;$('info').className=!v&&!done&&seg[i].z?'rest':'';html('mus',done?'':UEBMUSKEL[ck].map(m=>`<span>${MUSKEL[m]}</span>`).join(''));{const x=seg[i];html('dots',v||done||!x.s?'':Array.from({length:x.s},(_,j)=>`<i class="${j+1<x.q?'f':j+1==x.q&&!x.z?'a':''}"></i>`).join(''));const y=seg.slice(i+1).find(z=>!z.z&&z.k!=x.k);set('nxt',v||done||!y?'':'Danach: '+N[y.k][0])}for(const b of['go','prev','next','snd'])$(b).hidden=v;$('clock').hidden=false;
+ if(v){const g=G[look];set('phase',`Feld ${look+1} von 9`);set('clock',g[1]+'×'+g[2]);set('name',n[0]);set('cue',n[1]);set('easy','Leichter: '+n[2]);return}
+ const s=seg[i];set('phase',done?'Fertig':s.p);set('clock',done?'15:00':fmt(Math.ceil(s.d-el)));set('name',done?'Stark, das war’s für heute':n[0]);
+ set('cue',done?'Trink ein Glas Wasser. Bis morgen früh.':s.sw&&el>=s.d/2?'Jetzt die andere Seite.':n[1]);set('easy',!done&&n[2]?'Leichter: '+n[2]:'');
+ set('go',done?'Nochmal':run?'Pause':i||el?'Fortsetzen':'Start');
+ [...$('bar').children].forEach((b,q)=>b.firstChild.style.width=(done||q<i?100:q>i?0:el/s.d*100)+'%');
+ set('left',done?'':'Noch '+fmt(Math.ceil(seg.reduce((a,x,q)=>a+(q>=i?x.d:0),0)-el))+' insgesamt')}
+function beep(f,d=.15){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+async function wake(on){try{if(on)lock=await navigator.wakeLock.request('screen');else{await lock?.release();lock=null}}catch(e){}}
+function step(dt){const b=el;el+=dt;act+=dt;if(app&&(act-saved>=1)){saved=act;app.progress(Math.round(act),state());const p=app.bpm();$('hr').hidden=!p;set('hr',p?p+' bpm':'')}const s=seg[i],r=Math.ceil(s.d-el),key=i+'-'+r;
+ if(r<=3&&r>0&&bip!==key){bip=key;beep(620)}if(s.sw&&el>=s.d/2&&b<s.d/2)beep(760,.4);
+ while(el>=seg[i].d){el-=seg[i].d;if(i==seg.length-1){done=true;run=false;el=0;beep(990,.9);wake(0);app?.finished(Math.round(act));act=saved=0;break}i++;beep(seg[i].z?440:990,.5)}}
+const state=()=>JSON.stringify({i,el,lv,act,one});
+function jump(n){done=false;i=Math.max(0,Math.min(seg.length-1,n));el=0;show()}
+function play(on){if(on&&done)jump(0);run=on;last=performance.now();if(on){try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}if(!i&&!el)beep(990,.4)}wake(on);show()}
+$('start').onclick=()=>{one=true;look=null;play(true);$('go').focus({preventScroll:true});$('top').scrollIntoView()};
+$('back').onclick=()=>{if(run)play(false);if(done)jump(0);one=false;look=null;show()};
+$('cells').onclick=e=>{const b=e.target.closest('button');if(b){look=+b.dataset.n;one=true;show()}};
+$('go').onclick=()=>play(!run);$('next').onclick=()=>jump(i+1);$('prev').onclick=()=>jump(el>3?i:i-1);
+$('snd').onclick=e=>{snd=!snd;e.target.textContent=snd?'Ton an':'Ton aus'};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.n;try{localStorage.setItem('ms-stufe',lv)}catch(e){}if(run)play(false);build();jump(0)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)play(false)});
+$('x').onclick=()=>app?.close();
+/* Zurück-Taste: erst zur Übersicht, dann schließen */
+window.zurueck=()=>{if(one){$('back').click();return true}return false};
+let F=null;try{F=Figur($('cv'))}catch(e){console.error(e)}
+if(!F){$('cv').hidden=true;$('stage').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 12px 12px;background:var(--pan)">Dieses Gerät kann die 3D-Figur nicht anzeigen. Texte und Timer laufen trotzdem.</p>')}
+let vis=true;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe($('stage'));
+let q=1,slow=0,prev=0;
+function frame(n){requestAnimationFrame(frame);if(run){step(Math.max(0,n-last)/1000);show()}last=n;if(!F||!vis)return;
+ /* Auflösung senken, falls das Gerät nicht mitkommt */
+ const gap=n-prev;prev=n;if(gap>45&&gap<400){if(++slow>25&&q>.55){q*=.8;slow=0}}else if(slow>0)slow-=.5;
+ const c=$('stage'),W=c.clientWidth,H=c.clientHeight;if(!W)return;const d=Math.min(Math.max(devicePixelRatio||1,1.5),2.2,Math.sqrt(2.4e6/(W*H)))*q,w=Math.round(W*d),h=Math.round(H*d),t=n/1000;
+ if(one){const u=cur();F(w,h,[{k:u.k,m:u.m,x:0,y:0,w,h,t}])}
+ else{const X=[0,1,2,3].map(v=>Math.round(v*w/3)),Y=[0,1,2,3].map(v=>Math.round(v*h/3));F(w,h,G.map((g,j)=>{const a=j%3,b=j/3|0;return{k:g[0],x:X[a],y:Y[b],w:X[a+1]-X[a],h:Y[b+1]-Y[b],pad:1,t:t+(j>5?1.3:0)}}))}}
+try{const z=app&&JSON.parse(app.load()||'null');if(z){i=z.i;el=z.el;lv=z.lv;act=saved=z.act;one=z.one}}catch(e){}
+build();show();requestAnimationFrame(frame);
+/* Trainingsstand bei neuer Version behalten */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,i,el,lv,one}));hot?.ready?.(d=>{if(d?.v==2){lv=d.lv;build();i=d.i;el=d.el;one=d.one;show()}});
+}
+</script></body></html>

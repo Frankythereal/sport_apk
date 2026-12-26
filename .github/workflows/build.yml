@@ -2,7 +2,7 @@ name: APK bauen
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, morgensport ]
   workflow_dispatch:
 
 permissions:
@@ -51,6 +51,7 @@ jobs:
           path: EnduroFit.apk
 
       - name: Als Download "neueste Version" veröffentlichen
+        if: github.ref == 'refs/heads/main'   # Test-Branches nur bauen, nicht veröffentlichen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

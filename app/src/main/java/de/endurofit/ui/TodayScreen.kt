@@ -316,6 +316,7 @@ fun TodayScreen(onOpenTraining: () -> Unit, onOpenSession: (String) -> Unit, onO
                         }
                 }
                 "exercise" -> Appear(i++) { ExerciseTodayTile() }
+                "morning" -> Appear(i++) { MorningTile() }
                 "progress" -> Appear(i++) {
                     // Wochenfortschritt Schritte im Stil „PROGRESS“
                     val pct = (d.steps * 100 / goals.steps.coerceAtLeast(1))
