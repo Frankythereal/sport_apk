@@ -9,4 +9,6 @@
     <string name="widget_training_desc">Enduro, Gym oder Sonstiges mit einem Tipp starten – die Verity Sense verbindet sich automatisch</string>
     <string name="widget_pills_name">EnduroFit Tabletten</string>
     <string name="widget_pills_desc">Welche Tabletten heute noch dran sind – mit ✓ abhaken, mit ＋ neue hinzufügen</string>
+    <string name="widget_morning_name">EnduroFit Morgensport</string>
+    <string name="widget_morning_desc">Jeden Tag ein aufmunternder Satz, deine Woche und ein Tipp zum Loslegen</string>
 </resources>

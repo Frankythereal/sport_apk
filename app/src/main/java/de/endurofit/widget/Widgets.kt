@@ -477,6 +477,80 @@ class TakeSuppAction : ActionCallback {
     }
 }
 
+// ------------------------------------------------------------------ 5) Morgensport
+
+class MorningWidget : GlanceAppWidget() {
+    override val sizeMode = SIZES
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        provideContent {
+            Repo.init(context)
+            val sessions by Repo.sessions.collectAsState()
+            MorningContent(context, de.endurofit.morning.MorningStats.days(sessions))
+        }
+    }
+}
+
+@Composable
+private fun MorningContent(ctx: Context, days: Set<Long>) {
+    val cheer = de.endurofit.morning.Cheer
+    val today = Calc.dayStart(System.currentTimeMillis())
+    val done = today in days
+    val size = LocalSize.current
+    val tall = size.height >= 100.dp
+    val wide = size.width >= 200.dp
+    val fs = minOf(size.width.value / (if (wide) 17f else 10f), size.height.value / (if (tall) 7.5f else 4f)).coerceIn(12f, 22f)
+    Box(
+        GlanceModifier.fillMaxSize().cornerRadius(8.dp).background(Bg).padding(8.dp).clickable(open(ctx, "morning")),
+    ) {
+        Row(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+            if (wide) {
+                val h = (size.height.value - 16f).coerceIn(34f, 190f)
+                androidx.glance.Image(
+                    provider = androidx.glance.ImageProvider(cheer.image(today)),
+                    contentDescription = "Morgensport",
+                    modifier = GlanceModifier.height(h.dp).width(minOf(h * 480f / 580f, size.width.value * 0.36f).dp).cornerRadius(4.dp),
+                    contentScale = androidx.glance.layout.ContentScale.Crop,
+                )
+                Spacer(GlanceModifier.width(10.dp))
+            }
+            Column(GlanceModifier.defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    cheer.line(today, done),
+                    style = TextStyle(color = White, fontWeight = FontWeight.Bold, fontSize = fs.sp), maxLines = if (tall) 3 else 2,
+                )
+                if (tall) {
+                    Text(
+                        cheer.streak(de.endurofit.morning.MorningStats.streak(days, today), done),
+                        style = TextStyle(color = Green, fontSize = (fs * 0.75f).coerceAtLeast(11f).sp), maxLines = 2,
+                    )
+                    Spacer(GlanceModifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        for (i in 6 downTo 0) {
+                            Box(GlanceModifier.width(15.dp).height(11.dp).padding(end = 4.dp)) {
+                                Box(GlanceModifier.fillMaxSize().background(if (Calc.addDays(today, -i) in days) Green else Track)) {}
+                            }
+                        }
+                    }
+                    Spacer(GlanceModifier.height(8.dp))
+                    Box(
+                        GlanceModifier.cornerRadius(2.dp).background(if (done) Cell else Green).padding(horizontal = 14.dp, vertical = 5.dp),
+                    ) {
+                        Text(
+                            if (done) "✓ Geschafft" else "LOS GEHT'S ▶",
+                            style = TextStyle(color = if (done) Green else cp(0xFF000000), fontWeight = FontWeight.Bold, fontSize = (fs * 0.8f).coerceAtLeast(12f).sp),
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+class MorningWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = MorningWidget()
+}
+
 // ------------------------------------------------------------------ Aktionen & Aktualisierung
 
 class AddWaterAction : ActionCallback {
@@ -505,6 +579,7 @@ object Widgets {
             WaterWidget().updateAll(ctx)
             TrainingWidget().updateAll(ctx)
             PillWidget().updateAll(ctx)
+            MorningWidget().updateAll(ctx)
         } catch (_: Exception) {
         }
     }

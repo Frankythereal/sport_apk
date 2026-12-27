@@ -216,6 +216,7 @@ class SuppBootReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             SuppReminders.schedule(ctx)
             de.endurofit.work.BreakMode.restore(ctx)
+            de.endurofit.morning.MorningReminder.schedule(ctx)
         }
     }
 }

@@ -34,6 +34,9 @@ import de.endurofit.data.SOURCE_SENSOR
 import de.endurofit.data.Session
 import de.endurofit.data.SessionType
 import de.endurofit.hr.HrState
+import de.endurofit.morning.Cheer
+import de.endurofit.morning.MorningReminder
+import de.endurofit.morning.MorningStats
 import de.endurofit.hr.Recorder
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -43,7 +46,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 object Morning {
     const val TITLE = "Morgensport"
-    private const val ID_PREFIX = "morning_"
+    private const val ID_PREFIX = MorningStats.ID_PREFIX
     /** Kürzer geübte Runden werden nicht gespeichert */
     private const val MIN_SECONDS = 180
     /** Ohne Pulssensor: vorsichtig geschätzter Mehrverbrauch über dem Grundumsatz in kcal je kg und Stunde */
@@ -57,8 +60,6 @@ object Morning {
     private var start = 0L
     private var lastTick = 0L
     private var seconds = 0
-
-    fun isMorning(s: Session) = s.id.startsWith(ID_PREFIX)
 
     fun bpm(): Int = if (HrState.conn.value == HrState.Conn.CONNECTED) HrState.bpm.value else 0
 
@@ -87,7 +88,7 @@ object Morning {
             samples = list,
             kcal = if (list.size > 60) Calc.sessionKcal(list, Repo.profile.value)
             else NET_MET * Repo.profile.value.weightKg * seconds / 3600.0,
-            note = if (list.size > 60) "" else "Ohne Pulssensor – Kalorien geschätzt",
+            note = if (list.size > 60) "" else "Kalorien geschätzt, mit Pulssensor wird es noch genauer",
         )
         samples.clear(); start = 0L; lastTick = 0L; seconds = 0; pageState = ""
         // Läuft gerade eine normale Aufnahme, ist die Zeit dort schon enthalten
@@ -102,20 +103,25 @@ object Morning {
 fun MorningTile() {
     val sessions by Repo.sessions.collectAsState()
     val today = Calc.dayStart(System.currentTimeMillis())
-    val days = remember(sessions, today) { sessions.filter(Morning::isMorning).map { Calc.dayStart(it.start) }.toSet() }
+    val days = remember(sessions) { MorningStats.days(sessions) }
     val week = (6 downTo 0).map { Calc.addDays(today, -it) }
     val done = today in days
+    val ctx = LocalContext.current
+    LaunchedEffect(Unit) { MorningReminder.load(ctx) }
+    val reminder by MorningReminder.config.collectAsState()
+    var edit by remember { mutableStateOf(false) }
+    if (edit) MorningReminderDialog(onDismiss = { edit = false })
 
     Tile(Modifier.fillMaxWidth().padding(bottom = 12.dp), title = "Morgensport", onClick = { Morning.open.value = true }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(painterResource(R.drawable.morgensport), null, Modifier.size(width = 96.dp, height = 116.dp), contentScale = ContentScale.Fit)
+            Image(painterResource(Cheer.image(today)), null, Modifier.size(width = 96.dp, height = 116.dp), contentScale = ContentScale.Fit)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Bottom) {
                     BigNumber("15", size = 34, color = Accent)
                     Caps("Minuten", Modifier.padding(start = 6.dp, bottom = 7.dp))
                 }
-                Hint(if (done) "Heute erledigt ✓" else "9 Übungen ohne Geräte, mit Vorturner")
+                Text(Cheer.line(today, done), style = MaterialTheme.typography.bodyMedium, color = Ef.Text)
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
                     week.forEach { d ->
                         Box(
@@ -124,14 +130,14 @@ fun MorningTile() {
                         )
                     }
                 }
-                Text(
-                    "${week.count { it in days }} von 7 Tagen", Modifier.padding(top = 5.dp),
-                    style = MaterialTheme.typography.labelMedium, color = Ef.Muted,
-                )
+                Hint(Cheer.streak(MorningStats.streak(days, today), done), Modifier.padding(top = 5.dp))
             }
         }
         if (!done) Button(onClick = { Morning.open.value = true }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
             Text("LOS GEHT'S  ▶", fontWeight = FontWeight.SemiBold)
+        }
+        FilledTonalButton(onClick = { edit = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Text(if (reminder.on) "⏰ ${reminder.timeText} · ${reminder.daysText}" else "⏰ Morgenzeit einstellen", maxLines = 1)
         }
     }
 }
@@ -152,7 +158,7 @@ private fun MorningPlayer() {
         if (!Morning.open.value) return
         val id = Morning.finish()
         Morning.open.value = false
-        if (id != null) Toast.makeText(ctx, "Morgensport gespeichert", Toast.LENGTH_SHORT).show()
+        if (id != null) Toast.makeText(ctx, "Super! Dein Morgensport ist gespeichert", Toast.LENGTH_SHORT).show()
     }
 
     val web = remember {
@@ -179,7 +185,7 @@ private fun MorningPlayer() {
                 @JavascriptInterface fun finished(seconds: Int) {
                     view.post {
                         val id = Morning.finish()
-                        if (id != null) Toast.makeText(ctx, "Morgensport gespeichert ✓", Toast.LENGTH_LONG).show()
+                        if (id != null) Toast.makeText(ctx, "Stark! Dein Morgensport ist gespeichert ✓", Toast.LENGTH_LONG).show()
                     }
                 }
                 @JavascriptInterface fun close() { view.post { leave() } }

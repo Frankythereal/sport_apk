@@ -32,6 +32,7 @@ class App : Application() {
         Repo.init(this)
         de.endurofit.supp.SuppReminders.schedule(this)
         de.endurofit.work.BreakMode.load(this)
+        de.endurofit.morning.MorningReminder.schedule(this)
         // Widgets aktualisieren, sobald sich etwas ändert (Trinken, Essen, Schritte, Erholung …)
         appScope.launch {
             kotlinx.coroutines.flow.merge(

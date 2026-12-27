@@ -13,7 +13,7 @@ Eigene Android-Fitness-App für Hard Enduro und Gym.
 - **Gym**: Übungen, Sätze, Wiederholungen, Gewicht, mit „Letztes Mal“-Anzeige
 - **Essen** eintragen und **Kalorienbilanz** (Grundumsatz + Training)
 - **Suunto-Import** über Health Connect: Trainings, **Schritte** (Gehen zählt beim Verbrauch mit) und **Schlaf** mit Phasen
-- **Morgensport**: 15 Minuten Calisthenics mit animierter 3D-Figur, Timer, Puls und Wochenübersicht (`assets/morgensport`)
+- **Morgensport**: 15 Minuten Calisthenics mit animierter 3D-Figur, Timer, Puls, Wochenübersicht, Erinnerung und Widget (`assets/morgensport`)
 - **Trinken** protokollieren
 - **Ziele** mit gesunden Standardwerten (Schritte, Wasser, Eiweiß, Schlaf, Kalorienbilanz, 150 aktive Minuten + 2× Kraft pro Woche)
 - **Analyse** für Woche, Monat und 3 Monate: Kaloriendiagramm, Aufteilung des Verbrauchs, Aktivitäten, Ziele, Schlaf und Tagesliste
