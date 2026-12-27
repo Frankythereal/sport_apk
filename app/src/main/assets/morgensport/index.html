@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Morgensport 15 Minuten</title>
-<meta name="claude:search" content="Ein Calisthenics-Trainer auf Deutsch für 15 Minuten am Morgen ohne Geräte. Neun Felder zeigen gleichzeitig eine 3D-Figur, die die Übungen vormacht, jeweils mit Sätzen und Wiederholungen; arbeitende Muskeln leuchten mint. Start öffnet jede Übung groß mit Countdown, Satzanzeige, Pausen und Signaltönen. Schwarz, dunkles Petrol und Mint. Auch: Workout-Timer, Intervall-Timer, Bodyweight-Training.">
+<meta name="claude:search" content="Ein Calisthenics-Trainer auf Deutsch für 15 Minuten am Morgen ohne Geräte. Neun Felder zeigen gleichzeitig eine 3D-Figur, die die Übungen vormacht, jeweils mit Sätzen und Wiederholungen; arbeitende Muskeln leuchten mint. Dazu ein zweites Training für Rücken und Haltung. Start öffnet jede Übung groß mit Countdown, Satzanzeige, Pausen und Signaltönen. Schwarz, dunkles Petrol und Mint. Auch: Workout-Timer, Intervall-Timer, Bodyweight-Training.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>@font-face{font-family:'Space Grotesk';src:url(space_grotesk.ttf);font-weight:300 700}@font-face{font-family:'Space Mono';src:url(space_mono.ttf);font-weight:400}@font-face{font-family:'Space Mono';src:url(space_mono_bold.ttf);font-weight:700}</style>
 <style>
@@ -25,7 +25,7 @@ h1{font-size:clamp(28px,4.6vw,44px)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .grid #stage{aspect-ratio:9/11.4;max-width:min(100%,calc((100vh - 110px)*.79),860px);min-width:min(100%,430px)}
 .one #wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.one #stage{aspect-ratio:4/5;max-height:76vh}.one #wrap{align-items:start}.row:not(:has(>button:not([hidden]))){display:none}
-#cells{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+#prog2{margin-bottom:10px}#intro{color:var(--mut);margin-bottom:14px;max-width:66ch}.one #prog2,.one #intro{display:none}#stage.r2{aspect-ratio:9/7.6!important}.one #stage.r2{aspect-ratio:4/5!important}#vid,#list a{display:inline-block;margin-top:12px;color:var(--mint);font-weight:600}#lead{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(110px,26vw,190px) var(--mono);color:var(--mint);background:#000a}#cells{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
 #cells button{all:unset;cursor:pointer;display:flex;justify-content:flex-start;align-items:flex-start;padding:5px;position:relative;box-shadow:0 0 0 .5px var(--st)}
 #cells button:focus-visible{outline:4px solid var(--mint);outline-offset:-4px}
 #cells b{padding:2px 6px;font:700 clamp(16px,2.8vw,24px)/1.2 var(--mono);letter-spacing:-.05em;color:var(--mint)}#cells span{position:absolute;left:11px;right:6px;bottom:7px;font-size:14px;font-weight:600;line-height:1.2}@media(max-width:480px){#cells span{font-size:13px;left:8px}}#cells button:hover{background:#59ebd814}
@@ -33,21 +33,21 @@ h1{font-size:clamp(28px,4.6vw,44px)}
 #cue{margin:12px 0 6px;max-width:44ch}#easy{color:var(--mut);max-width:44ch}
 #bar{display:flex;gap:2px;margin-top:18px}#bar i{height:6px;background:var(--st);overflow:hidden}#bar b{display:block;height:100%;width:0;background:var(--mint)}
 #left{margin-top:6px;color:var(--mut)}#hr{font:700 22px var(--mono);color:#ff6b6b;position:absolute;right:14px;top:10px;margin:0}
-@media(max-width:640px){.one #wrap{grid-template-columns:minmax(0,1fr);gap:10px}.one #stage{aspect-ratio:1/1;max-height:48vh}#clock{font-size:80px}.one h1{display:none}.one #head{margin-bottom:8px;flex-wrap:nowrap}.one #head button{padding:0 12px;white-space:nowrap}#info button{padding:0 13px}}
+@media(max-width:640px){.one #stage.r2{aspect-ratio:1/1!important}.one #wrap{grid-template-columns:minmax(0,1fr);gap:10px}.one #stage{aspect-ratio:1/1;max-height:48vh}#clock{font-size:80px}.one h1{display:none}.one #head{margin-bottom:8px;flex-wrap:nowrap}.one #head button{padding:0 12px;white-space:nowrap}#info button{padding:0 13px}}
 </style>
-<section id="top" class="grid"><div id="head"><h1>Morgensport</h1><div class="row"><button id="start" class="main">Training starten</button><button id="back" hidden>Alle Übungen</button><button id="x" aria-label="Schließen">✕</button></div></div>
-<div id="wrap"><div id="stage"><canvas id="cv" role="img" aria-label="3D-Figur macht die Übungen vor"></canvas><p id="hr" hidden></p><div id="cells"></div></div>
-<div id="info" hidden><p id="phase"></p><div id="clock"></div><h2 id="name"></h2><div id="dots" aria-hidden="true"></div><div class="row" style="margin-top:12px"><button id="go" class="main">Pause</button><button id="prev">Zurück</button><button id="next">Weiter</button><button id="snd">Ton an</button></div><p id="cue"></p><p id="easy"></p><div id="mus"></div><p id="nxt"></p>
+<section id="top" class="grid"><div id="head"><h1 id="titel">Morgensport</h1><div class="row"><button id="start" class="main">Training starten</button><button id="back" hidden>Alle Übungen</button><button id="x" aria-label="Schließen">✕</button></div></div>
+<div class="row" id="prog2" role="group" aria-label="Training wählen"></div><p id="intro"></p><div id="wrap"><div id="stage"><canvas id="cv" role="img" aria-label="3D-Figur macht die Übungen vor"></canvas><p id="hr" hidden></p><div id="lead" hidden></div><div id="cells"></div></div>
+<div id="info" hidden><p id="phase"></p><div id="clock"></div><h2 id="name"></h2><div id="dots" aria-hidden="true"></div><div class="row" style="margin-top:12px"><button id="go" class="main">Pause</button><button id="prev">Zurück</button><button id="next">Erledigt ✓</button><button id="snd">Ton an</button></div><p id="cue"></p><p id="easy"></p><div id="mus"></div><a id="vid" target="_blank" rel="noopener">▶ Video zu dieser Übung</a><p id="nxt"></p>
 </div></div>
-<p id="orig" style="margin-top:12px"><a href="https://www.youtube.com/shorts/MNeya_4F4N4" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">Originalvideo auf YouTube ansehen</a></p><div id="prog" hidden><div id="bar" aria-hidden="true"></div><p id="left"></p></div></section>
-<section style="padding-top:4px"><h2>Deine Stufe</h2><div class="row" id="lv" style="margin-top:14px"></div><p id="lvt" style="margin-top:12px;max-width:66ch"></p></section>
+<div id="prog" hidden><div id="bar" aria-hidden="true"></div><p id="left"></p></div></section>
+<section style="padding-top:4px"><h2>Deine Stufe</h2><div class="row" id="lv" style="margin-top:14px"></div><div class="row" id="wt" style="margin-top:14px"></div><p id="lvt" style="margin-top:12px;max-width:66ch"></p></section>
 <style>#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}#list h3{font-size:19px;line-height:1.25;margin-bottom:4px}#list article{border:1px solid var(--st);border-radius:4px;background:var(--pan);padding:0 16px 14px;overflow:hidden}#list canvas{display:block;width:calc(100% + 32px);margin:0 -16px 12px;aspect-ratio:4/3;border-bottom:1px solid var(--st)}#list strong{font:700 20px var(--mono);letter-spacing:-.04em;color:var(--mint)}#list p+p{color:var(--mut);margin-top:4px}#list em{font-style:normal;color:var(--mut)}
 #tips{background:var(--pan);border-top:1px solid var(--st)}#tips p{color:var(--mut)}#tips .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px;margin-top:18px}</style>
 <section style="padding-top:4px"><h2>So geht jede Übung</h2><div id="list"></div></section>
 <section id="tips"><h2>Sauber vor schnell</h2><div class="c">
-<div><h3>So laufen die 15 Minuten</h3><p>1:15 Aufwärmen, dann alle neun Felder der Reihe nach mit ihren Sätzen, am Ende 55 Sekunden Dehnen.</p></div>
+<div><h3>So läuft es</h3><p>Schau dir jede Übung in Ruhe an und tippe auf „Bereit, los!“. Nach 3, 2, 1 startet die Uhr. Sind alle Sätze geschafft, kommt die nächste Übung von selbst und wartet wieder auf dich. Früher fertig? Tippe auf „Erledigt“.</p></div>
 <div><h3>Die Wiederholungen</h3><p>Jede saubere Wiederholung zählt! Die Uhr gibt den Takt vor und du findest dein eigenes Tempo. Die Zahlen aus dem Video sind dein Fernziel, denen du Woche für Woche näher kommst.</p></div>
-<div><h3>Hör auf deinen Körper</h3><p>Muskelbrennen zeigt: Du wirst stärker. Eine Pause ist jederzeit erlaubt. Bei stechendem Schmerz, Schwindel oder Druck in der Brust hörst du sofort auf und lässt es ärztlich abklären.</p></div></div></section>
+<div><h3>Hör auf deinen Körper</h3><p>Muskelbrennen zeigt: Du wirst stärker. Eine Pause ist jederzeit erlaubt. Bei stechendem Schmerz, Schwindel oder Druck in der Brust hörst du sofort auf und lässt es ärztlich abklären. Das gilt auch für Rückenschmerzen, die ins Bein ausstrahlen, oder Taubheit.</p></div></div></section>
 <script src="body.js"></script><script src="figur.js"></script>
 <script>
 {
@@ -59,79 +59,121 @@ dive:['Herabschauender Hund zum Liegestütz','Po hoch, Körper wie ein umgedreht
 rdl:['Standwaage mit Fußtipp','Auf einem Bein vorbeugen, das andere geht gestreckt nach hinten. Hände Richtung Fuß, Standknie leicht gebeugt. Seiten abwechseln.','nur bis zum Schienbein greifen.'],
 squat:['Kniebeuge mit Knieheben','Hände an den Kopf, tief in die Kniebeuge, Fersen am Boden. Beim Hochkommen ein Knie heben und den Gegenellbogen dazudrehen.','halb so tief, Knie nur bis Hüfthöhe.'],
 bear:['Bärenstand mit Fußtipp','Vierfüßler, Knie schweben knapp über dem Boden. Po hochdrücken und mit einer Hand zum gegenüberliegenden Fuß greifen. Seiten abwechseln.','nur bis zum Knie greifen.'],
+cat:['Katze und Kuh','Auf Händen und Knien den Rücken ganz rund machen, dann sanft ins Hohlkreuz sinken lassen. Langsam im Atemrhythmus.','kleinere Bewegung, Tuch unter die Knie.'],
+tilt:['Becken kippen','Auf dem Rücken liegen, Füße aufgestellt. Unteren Rücken sanft in den Boden drücken, Bauch und Po anspannen, kurz halten, lösen.','weniger Druck, dafür ruhig weiteratmen.'],
+bridge:['Brücke','Füße aufgestellt, Po anspannen und das Becken heben, bis Knie, Hüfte und Schultern eine Linie bilden. Kurz halten, Wirbel für Wirbel ablegen.','nur halb so hoch.'],
+dead:['Käfer','Auf dem Rücken, Arme und Beine in der Luft. Einen Arm und das andere Bein langsam absenken, der untere Rücken bleibt am Boden. Seiten abwechseln.','nur die Ferse mit gebeugtem Knie antippen.'],
+bird:['Vierfüßler diagonal','Auf Händen und Knien einen Arm und das andere Bein lang ausstrecken, kurz halten, wechseln. Bauch fest, Becken bleibt gerade.','nur das Bein oder nur den Arm strecken.'],
 march:['Marschieren','Locker auf der Stelle, Knie hoch, Arme schwingen mit. Ruhig atmen.'],
 roll:['Strecken und vorbeugen','Arme weit nach oben strecken, dann langsam nach vorn abrollen. Knie dürfen weich bleiben.'],
 hip:['Hüftbeuger dehnen','Hinteres Knie am Boden, Becken sanft nach vorn schieben und halten. Nach der Hälfte die Seite wechseln.'],
 stretch:['Herabschauenden Hund halten','Po hoch, Rücken lang, Fersen abwechselnd Richtung Boden ziehen. Tief ausatmen.']};
-const KN={lunge:'Ausfallschritt',walk:'Vorlaufen',dive:'Hund + Stütz',rdl:'Standwaage',squat:'Kniebeuge',bear:'Bärenstand'};
-/* Neun Felder wie im Video: Übung, Sätze, Wiederholungen */
-const G=[['lunge',2,30],['walk',3,20],['dive',2,15],['rdl',3,25],['squat',2,35],['bear',3,15],['walk',2,30],['rdl',3,20],['squat',2,15]];
-$('cells').innerHTML=G.map(([k,s,r],n)=>`<button data-n="${n}" aria-label="${N[k][0]}, ${s} mal ${r}, groß ansehen"><b>${s}×${r}</b><span>${KN[k]}</span></button>`).join('');
+const KN={lunge:'Ausfallschritt',walk:'Vorlaufen',dive:'Hund + Stütz',rdl:'Standwaage',squat:'Kniebeuge',bear:'Bärenstand',cat:'Katze + Kuh',tilt:'Becken kippen',hip:'Hüfte dehnen',bridge:'Brücke',dead:'Käfer',bird:'Diagonal'};
+/* Je Übung ein eigenes:'Ausfallschritt',walk:'Vorlaufen',dive:'Hund + Stütz',rdl:'Standwaage',squat:'Kniebeuge',bear:'Bärenstand'};
+/* Je Übung ein eigenes Lernvideo auf YouTube */
+const V={lunge:'f0UrZLvp3Dw',walk:'LXZX9Xp3yF0',dive:'kzS3vqlWc_Y',rdl:'FuUXN7KGcX4',squat:'7G1vh7Fn_qQ',bear:'_Kq-2NsocyQ',hip:'PmBjc2r8fEM',stretch:'1FoWKh9hbz0',cat:'B5khFVVEJPo',tilt:'RabROs9SRxo',bridge:'Frl3QaFCVu8',dead:'WHmEHsyUlX0',bird:'ZE-XIVQK3RA'};
+const vurl=k=>'https://www.youtube.com/watch?v='+V[k];
+/* Trainings. G: Übung, Sätze, Ziel je Satz. slot: Sekunden je Satz mit Pause, w: Arbeit je Stufe */
+const PR={
+morgen:{t:'Morgensport',tab:'Morgensport, 15 Min.',intro:'Neun Felder von Kopf bis Fuß, dein starker Start in den Tag.',slot:35,w:[20,25,30],
+ pre:[['march',40,'Aufwärmen'],['roll',35,'Aufwärmen']],post:[['hip',30,'Dehnen',1],['stretch',25,'Dehnen']],
+ G:[['lunge',2,30],['walk',3,20],['dive',2,15],['rdl',3,25],['squat',2,35],['bear',3,15],['walk',2,30],['rdl',3,20],['squat',2,15]]},
+ruecken:{t:'Rücken & Haltung',tab:'Rücken & Hohlkreuz, 10 Min.',intro:'Dein Ausgleich zum vielen Sitzen: Hüftbeuger dehnen, Bauch und Po stärken, Rücken bewegen. Tut am besten mehrmals pro Woche gut, gern auch in der Arbeitspause.',slot:50,w:[30,35,40],pre:[],post:[],
+ G:[['cat',2,10],['tilt',2,12],['hip',2,'halten'],['bridge',2,15],['dead',2,10],['bird',2,10]]}};
+const ZWEI={lunge:1,hip:1}; /* Übungen, bei denen Satz 2 die andere Seite ist */
+const zahl=(q,r)=>q+'×'+(r=='halten'?' halten':r);
+let pk='morgen',G=PR.morgen.G;
+let lc=[];
 const DAUER={march:'Aufwärmen, 40 s',roll:'Aufwärmen, 35 s',hip:'Dehnen, 30 s',stretch:'Dehnen, 25 s'};
-$('list').innerHTML=['march','roll',...new Set(G.map(g=>g[0])),'hip','stretch'].map(k=>`<article><canvas data-k="${k}" role="img" aria-label="Animation: ${N[k][0]}"></canvas><strong>${DAUER[k]||G.filter(g=>g[0]==k).map(g=>g[1]+'×'+g[2]).join(' und ')}</strong><h3>${N[k][0]}</h3><em>${UEBMUSKEL[k].map(m=>MUSKEL[m]).join(', ')}</em><p>${N[k][1]}</p>${N[k][2]?`<p>Leichter: ${N[k][2]}</p>`:''}</article>`).join('');
+function felder(){G=PR[pk].G;document.title=PR[pk].t;$('titel').textContent=PR[pk].t;$('intro').textContent=PR[pk].intro;
+ $('prog2').innerHTML=Object.keys(PR).map(k=>`<button data-k="${k}" aria-pressed="${k==pk}">${PR[k].tab}</button>`).join('');
+ $('stage').classList.toggle('r2',G.length<7);$('cells').style.gridTemplateRows=`repeat(${G.length/3},1fr)`;
+ $('cells').innerHTML=G.map(([k,q,r],n)=>`<button data-n="${n}" aria-label="${N[k][0]}, ${zahl(q,r)}, ansehen und starten"><b>${zahl(q,r)}</b><span>${KN[k]}</span></button>`).join('');
+ $('list').innerHTML=[...PR[pk].pre.map(x=>x[0]),...new Set(G.map(g=>g[0])),...PR[pk].post.map(x=>x[0])].map(k=>{const z=G.filter(g=>g[0]==k).map(g=>zahl(g[1],g[2])).join(' und ')||DAUER[k];return`<article><canvas data-k="${k}" role="img" aria-label="Animation: ${N[k][0]}"></canvas><strong>${z}</strong><h3>${N[k][0]}</h3><em>${UEBMUSKEL[k].map(m=>MUSKEL[m]).join(', ')}</em><p>${N[k][1]}</p>${N[k][2]?`<p>Leichter: ${N[k][2]}</p>`:''}${V[k]?`<a href="${vurl(k)}" target="_blank" rel="noopener">▶ Video zu dieser Übung</a>`:''}</article>`}).join('');
+ lc=[...document.querySelectorAll('#list canvas')]}
 
-const LV=[['Einstieg',20,'Der perfekte Start! Nach einer Woche mit sauberen Sätzen wartet Normal auf dich.'],['Normal',25,'Du bist schon richtig gut drin. Weiter so!'],['Stark',30,'Für deine stärksten Tage: mehr Arbeit, kurze Pausen, saubere Technik.']];
+const LV=[['Einstieg','Der perfekte Start! Nach einer Woche mit sauberen Sätzen wartet Normal auf dich.'],['Normal','Du bist schon richtig gut drin. Weiter so!'],['Stark','Für deine stärksten Tage: mehr Arbeit, kurze Pausen, saubere Technik.']];
 /* In der App EnduroFit: Puls anzeigen, Training speichern, Stand merken */
 const app=window.EnduroFit;let act=0,saved=0;
-let lv=0,seg=[],i=0,el=0,run=false,one=false,look=null,done=false,last=0,snd=true,ac=null,bip='',lock=null;
-try{lv=Math.max(0,Math.min(2,+localStorage.getItem('ms-stufe')||0))}catch(e){}
-function build(){const w=LV[lv][1];seg=[{k:'march',d:40,p:'Aufwärmen'},{k:'roll',d:35,p:'Aufwärmen'}];
- G.forEach(([k,s,r],n)=>{for(let q=1;q<=s;q++){const nx=q<s?k:G[n+1]?.[0]||'hip';
-  seg.push({k,d:w,q,s,p:`Feld ${n+1} von 9, Satz ${q} von ${s}, Ziel ${r}`,m:k=='lunge'&&q==2?-1:1});
-  seg.push({k:nx,d:35-w,q:q<s?q+1:1,s:q<s?s:G[n+1]?.[1]||0,p:q<s?`Pause, gleich Satz ${q+1}`:'Pause, gleich kommt',z:1,m:k=='lunge'&&q==1?-1:1})}});
- seg.push({k:'hip',d:30,p:'Dehnen',sw:1},{k:'stretch',d:25,p:'Dehnen'});
+let lv=0,seg=[],i=0,el=0,run=false,one=false,warten=true,lead=0,done=false,last=0,snd=true,ac=null,bip='',lock=null;
+try{lv=Math.max(0,Math.min(2,+localStorage.getItem('ms-stufe')||0));warten=localStorage.getItem('ms-warten')!='0'}catch(e){}
+/* f: erster Abschnitt einer Übung, x: Pause zwischen zwei Übungen (entfällt, wenn auf dich gewartet wird) */
+function build(){const p=PR[pk],w=p.w[lv];seg=p.pre.map(([k,d,t])=>({k,d,p:t,f:1}));
+ G.forEach(([k,s,r],n)=>{for(let q=1;q<=s;q++){const z=ZWEI[k];
+  seg.push({k,d:w,q,s,n,f:q==1,p:`Übung ${n+1} von ${G.length}, Satz ${q} von ${s}`+(r=='halten'?'':`, Ziel ${r}`),m:z&&q==2?-1:1});
+  if(q<s)seg.push({k,d:p.slot-w,q:q+1,s,n,z:1,p:z?'Pause, gleich andere Seite':`Pause, gleich Satz ${q+1}`,m:z?-1:1});
+  else if(!warten&&(G[n+1]||p.post.length)){const y=G[n+1]?.[0]||p.post[0][0];seg.push({k:y,d:p.slot-w,z:1,n,p:'Pause, gleich kommt',m:1})}}});
+ p.post.forEach(([k,d,t,sw])=>seg.push({k,d,p:t,sw,f:1}));
  $('bar').innerHTML=seg.map(s=>`<i style="flex:${s.d}"><b></b></i>`).join('');
- $('lv').innerHTML=LV.map((l,n)=>`<button data-n="${n}" aria-pressed="${n==lv}">${l[0]}: ${l[1]} s Arbeit, ${35-l[1]} s Pause</button>`).join('');$('lvt').textContent=LV[lv][2]}
+ $('lv').innerHTML=LV.map((l,n)=>`<button data-n="${n}" aria-pressed="${n==lv}">${l[0]}: ${p.w[n]} s Arbeit, ${p.slot-p.w[n]} s Pause</button>`).join('');$('lvt').textContent=LV[lv][1];
+ $('wt').innerHTML=[[1,'Vor jeder Übung auf mich warten'],[0,'Ohne Stopp durchlaufen']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${!!v==warten}">${t}</button>`).join('')}
+const bereit=()=>!run&&!done&&!lead&&el==0&&!!seg[i].f;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 const html=(id,t)=>{const e=$(id);if(e._h!==t){e._h=t;e.innerHTML=t}};
-const cur=()=>look!=null?{k:G[look][0],m:1}:{k:seg[i].k,m:seg[i].sw&&el>=seg[i].d/2?-1:seg[i].m||1};
-function show(){$('top').className=(one?'one':'grid')+(app?' app':'');$('info').hidden=!one;$('back').hidden=!one;$('cells').hidden=one;$('start').hidden=one&&look==null;$('prog').hidden=!one||look!=null;
+const cur=()=>({k:seg[i].k,m:seg[i].sw&&el>=seg[i].d/2?-1:seg[i].m||1});
+function show(){$('top').className=(one?'one':'grid')+(app?' app':'');$('info').hidden=!one;$('back').hidden=!one;$('cells').hidden=one;$('start').hidden=one;$('prog').hidden=!one;
+ $('lead').hidden=!lead;set('lead',lead?String(Math.ceil(lead)):'');
  set('start',i||el?'Training fortsetzen':'Training starten');if(!one)return;
- const ck=cur().k,n=N[ck],v=look!=null;$('info').className=!v&&!done&&seg[i].z?'rest':'';html('mus',done?'':UEBMUSKEL[ck].map(m=>`<span>${MUSKEL[m]}</span>`).join(''));{const x=seg[i];html('dots',v||done||!x.s?'':Array.from({length:x.s},(_,j)=>`<i class="${j+1<x.q?'f':j+1==x.q&&!x.z?'a':''}"></i>`).join(''));const y=seg.slice(i+1).find(z=>!z.z&&z.k!=x.k);set('nxt',v||done||!y?'':'Danach: '+N[y.k][0])}for(const b of['go','prev','next','snd'])$(b).hidden=v;$('clock').hidden=false;
- if(v){const g=G[look];set('phase',`Feld ${look+1} von 9`);set('clock',g[1]+'×'+g[2]);set('name',n[0]);set('cue',n[1]);set('easy','Leichter: '+n[2]);return}
- const s=seg[i];set('phase',done?'Fertig':s.p);set('clock',done?'15:00':fmt(Math.ceil(s.d-el)));set('name',done?'Geschafft! Du bist großartig':n[0]);
- set('cue',done?'15 Minuten nur für dich. Trink ein Glas Wasser und genieß deinen Tag!':s.sw&&el>=s.d/2?'Jetzt die andere Seite.':n[1]);set('easy',!done&&n[2]?'Leichter: '+n[2]:'');
- set('go',done?'Nochmal':run?'Pause':i||el?'Fortsetzen':'Start');
+ const s=seg[i],n=N[s.k],b=bereit();$('info').className=!done&&s.z?'rest':'';
+ html('mus',done?'':UEBMUSKEL[s.k].map(m=>`<span>${MUSKEL[m]}</span>`).join(''));
+ html('dots',done||!s.s?'':Array.from({length:s.s},(_,j)=>`<i class="${j+1<s.q?'f':j+1==s.q&&!s.z?'a':''}"></i>`).join(''));
+ const y=seg.slice(i+1).find(z=>z.f);set('nxt',done||!y?'':'Danach: '+N[y.k][0]);
+ $('vid').hidden=done||!V[s.k];if(V[s.k])$('vid').href=vurl(s.k);
+ set('phase',done?'Fertig':b&&s.s?`Übung ${s.n+1} von ${G.length}, ${zahl(s.s,G[s.n][2])}`:s.p);set('clock',done?'Stark!':fmt(Math.ceil(s.d-el)));set('name',done?'Geschafft! Du bist großartig':n[0]);
+ set('cue',done?'Diese Zeit war nur für dich. Trink ein Glas Wasser und genieß deinen Tag!':s.sw&&el>=s.d/2?'Jetzt die andere Seite.':n[1]);set('easy',!done&&n[2]?'Leichter: '+n[2]:'');
+ set('go',done?'Nochmal':b?'Bereit, los!':run||lead?'Pause':'Weitermachen');set('next',b?'Überspringen':s.z?'Pause überspringen':'Erledigt ✓');$('next').hidden=$('prev').hidden=done;
  [...$('bar').children].forEach((b,q)=>b.firstChild.style.width=(done||q<i?100:q>i?0:el/s.d*100)+'%');
- set('left',done?'':'Noch '+fmt(Math.ceil(seg.reduce((a,x,q)=>a+(q>=i?x.d:0),0)-el))+' insgesamt')}
+ set('left',done?'':'Noch '+fmt(Math.ceil(seg.reduce((a,x,q)=>a+(q>=i?x.d:0),0)-el))+' Training')}
 function beep(f,d=.15){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 async function wake(on){try{if(on)lock=await navigator.wakeLock.request('screen');else{await lock?.release();lock=null}}catch(e){}}
 function step(dt){const b=el;el+=dt;act+=dt;if(app&&(act-saved>=1)){saved=act;app.progress(Math.round(act),state());const p=app.bpm();$('hr').hidden=!p;set('hr',p?p+' bpm':'')}const s=seg[i],r=Math.ceil(s.d-el),key=i+'-'+r;
  if(r<=3&&r>0&&bip!==key){bip=key;beep(620)}if(s.sw&&el>=s.d/2&&b<s.d/2)beep(760,.4);
- while(el>=seg[i].d){el-=seg[i].d;if(i==seg.length-1){done=true;run=false;el=0;beep(990,.9);wake(0);app?.finished(Math.round(act));act=saved=0;break}i++;beep(seg[i].z?440:990,.5)}}
-const state=()=>JSON.stringify({i,el,lv,act,one});
-function jump(n){done=false;i=Math.max(0,Math.min(seg.length-1,n));el=0;show()}
-function play(on){if(on&&done)jump(0);run=on;last=performance.now();if(on){try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}if(!i&&!el)beep(990,.4)}wake(on);show()}
-$('start').onclick=()=>{one=true;look=null;play(true);$('go').focus({preventScroll:true});$('top').scrollIntoView()};
-$('back').onclick=()=>{if(run)play(false);if(done)jump(0);one=false;look=null;show()};
-$('cells').onclick=e=>{const b=e.target.closest('button');if(b){look=+b.dataset.n;one=true;show()}};
-$('go').onclick=()=>play(!run);$('next').onclick=()=>jump(i+1);$('prev').onclick=()=>jump(el>3?i:i-1);
+ if(el>=seg[i].d)weiter(el-seg[i].d)}
+function fertig(){done=true;run=false;el=0;beep(990,.9);wake(0);app?.finished(Math.round(act),true);act=saved=0}
+/* Nächster Abschnitt. Eine neue Übung wartet, bis du bereit bist. */
+function weiter(rest=0){if(i==seg.length-1)return fertig();i++;el=rest;lead=0;const s=seg[i];
+ if(s.f&&warten){el=0;run=false;wake(0);beep(880,.25);setTimeout(()=>beep(1180,.35),180);if(matchMedia('(max-width:640px)').matches)$('top').scrollIntoView()}
+ else beep(s.z?440:990,.5)}
+const state=()=>JSON.stringify({pk,i,el,lv,act,one});
+function jump(n){done=false;lead=0;i=Math.max(0,Math.min(seg.length-1,n));el=0;show()}
+function play(on){if(on&&done)jump(0);lead=0;last=performance.now();if(on){try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}if(el==0&&seg[i].f){lead=3;run=false;beep(620)}else run=true}else run=false;wake(on);show()}
+const auf=n=>{if(n!=null&&(done||seg[i].n!==n))jump(seg.findIndex(s=>s.f&&s.n===n));if(done)jump(0);one=true;show();$('top').scrollIntoView();$('go').focus({preventScroll:true})};
+$('start').onclick=()=>auf();
+$('back').onclick=()=>{if(run||lead)play(false);if(done)jump(0);one=false;show()};
+$('cells').onclick=e=>{const b=e.target.closest('button');if(b)auf(+b.dataset.n)};
+$('go').onclick=()=>play(!(run||lead));
+$('next').onclick=()=>{const b=bereit();if(b){let j=i+1;while(j<seg.length&&!seg[j].f)j++;j<seg.length?jump(j):fertig()}else weiter();show()};
+$('prev').onclick=()=>{run=false;let j=i;if(bereit()||!el&&seg[i].f)j--;while(j>0&&!seg[j].f)j--;jump(Math.max(0,j))};
+$('prog2').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=pk)wahl(b.dataset.k)};
+function wahl(k){if(app&&act>0)app.finished(Math.round(act),false);act=saved=0;pk=k;app?.program?.(k);run=false;felder();build();jump(0)}
+$('wt').onclick=e=>{const b=e.target.closest('button');if(!b)return;warten=b.dataset.v=='1';try{localStorage.setItem('ms-warten',warten?1:0)}catch(e){}if(run)play(false);build();jump(0)};
 $('snd').onclick=e=>{snd=!snd;e.target.textContent=snd?'Ton an':'Ton aus'};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.n;try{localStorage.setItem('ms-stufe',lv)}catch(e){}if(run)play(false);build();jump(0)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)play(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(run||lead))play(false)});
 $('x').onclick=()=>app?.close();
 /* Zurück-Taste: erst zur Übersicht, dann schließen */
 window.zurueck=()=>{if(one){$('back').click();return true}return false};
 let F=null;try{F=Figur($('cv'))}catch(e){console.error(e)}
 if(!F){$('cv').hidden=true;$('stage').insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 12px 12px;background:var(--pan)">Dieses Gerät kann die 3D-Figur nicht anzeigen. Texte und Timer laufen trotzdem.</p>')}
 /* Animationen in der Übungsliste: ein gemeinsamer Zeichner, nur sichtbare Karten */
-const lc=[...document.querySelectorAll('#list canvas')],off=document.createElement('canvas');let FL=null,lt=0;
+const off=document.createElement('canvas');let FL=null,lt=0;
 function drawList(n){if(!F||n-lt<30)return;const L=lc.filter(c=>{const b=c.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight});if(!L.length)return;lt=n;
- if(!FL){try{FL=Figur(off)}catch(e){}if(!FL){lc.forEach(c=>c.hidden=true);lc.length=0;return}}
+ if(!FL){try{FL=Figur(off)}catch(e){}if(!FL){lc.forEach(c=>c.hidden=true);lc=[];return}}
  const d=Math.min(devicePixelRatio||1,2),w=Math.round(L[0].clientWidth*d),h=Math.round(L[0].clientHeight*d);
  FL(w,h*L.length,L.map((c,j)=>({k:c.dataset.k,x:0,y:j*h,w,h,t:n/1000})));
  L.forEach((c,j)=>{if(c.width!=w||c.height!=h){c.width=w;c.height=h}c.getContext('2d').drawImage(off,0,j*h,w,h,0,0,w,h)})}
 let vis=true;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe($('stage'));
 let q=1,slow=0,prev=0;
-function frame(n){requestAnimationFrame(frame);if(run){step(Math.max(0,n-last)/1000);show()}last=n;drawList(n);if(!F||!vis)return;
+function frame(n){requestAnimationFrame(frame);const dt=Math.max(0,n-last)/1000;if(lead){const v=Math.ceil(lead);lead=Math.max(0,lead-dt);if(!lead){run=true;beep(990,.5)}else if(Math.ceil(lead)<v)beep(620);show()}else if(run){step(dt);show()}last=n;drawList(n);if(!F||!vis)return;
  /* Auflösung senken, falls das Gerät nicht mitkommt */
  const gap=n-prev;prev=n;if(gap>45&&gap<400){if(++slow>25&&q>.55){q*=.8;slow=0}}else if(slow>0)slow-=.5;
  const c=$('stage'),W=c.clientWidth,H=c.clientHeight;if(!W)return;const d=Math.min(Math.max(devicePixelRatio||1,1.5),2.2,Math.sqrt(2.4e6/(W*H)))*q,w=Math.round(W*d),h=Math.round(H*d),t=n/1000;
  if(one){const u=cur();F(w,h,[{k:u.k,m:u.m,x:0,y:0,w,h,t}])}
- else{const X=[0,1,2,3].map(v=>Math.round(v*w/3)),Y=[0,1,2,3].map(v=>Math.round(v*h/3));F(w,h,G.map((g,j)=>{const a=j%3,b=j/3|0;return{k:g[0],x:X[a],y:Y[b],w:X[a+1]-X[a],h:Y[b+1]-Y[b],pad:1,t:t+(j>5?1.3:0)}}))}}
-try{const z=app&&JSON.parse(app.load()||'null');if(z){i=z.i;el=z.el;lv=z.lv;act=saved=z.act;one=z.one}}catch(e){}
-build();show();requestAnimationFrame(frame);
+ else{const X=[0,1,2,3].map(v=>Math.round(v*w/3)),Y=[0,1,2,3].map(v=>Math.round(v*h/(G.length/3)));F(w,h,G.map((g,j)=>{const a=j%3,b=j/3|0;return{k:g[0],x:X[a],y:Y[b],w:X[a+1]-X[a],h:Y[b+1]-Y[b],pad:1,t:t+(j>5?1.3:0)}}))}}
+try{const z=app&&JSON.parse(app.load()||'null');if(z){pk=PR[z.pk]?z.pk:'morgen';i=z.i;el=z.el;lv=z.lv;act=saved=z.act;one=z.one}}catch(e){}
+if(app&&!i&&!el){const k=app.start?.();if(PR[k])pk=k}
+felder();build();if(i>=seg.length)i=0;show();requestAnimationFrame(frame);
 /* Trainingsstand bei neuer Version behalten */
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,i,el,lv,one}));hot?.ready?.(d=>{if(d?.v==2){lv=d.lv;build();i=d.i;el=d.el;one=d.one;show()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:3,pk,i,el,lv,one}));hot?.ready?.(d=>{if(d?.v==3){pk=d.pk;lv=d.lv;felder();build();i=d.i;el=d.el;one=d.one;show()}});
 }
 </script></body></html>

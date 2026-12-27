@@ -78,7 +78,8 @@ fun AppRoot() {
             w.startsWith("exercise_") -> ExerciseNav.open.value = w.removePrefix("exercise_")
             w.startsWith("food_") -> { Nav.foodAction.value = w.removePrefix("food_"); tab = 2 }
             w == "training" -> tab = 1
-            w == "morning" -> { de.endurofit.morning.MorningReminder.cancel(ctx); Morning.open.value = true }
+            w == "morning" -> { de.endurofit.morning.MorningReminder.cancel(ctx); Morning.show(Morning.MORNING) }
+            w == "back" -> Morning.show(Morning.BACK)
             w.startsWith("start_") -> {
                 tab = 1
                 startFromWidget(ctx, de.endurofit.data.SessionType.of(w.removePrefix("start_")))

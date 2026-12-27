@@ -28,7 +28,17 @@ const up=Q({h:[0,96.3],t:86,c:-9,n:4,d:.7,p:.2},sq);
 const bear=Q({h:[33,51],t:8,c:-3,n:12,fr:[0,17,10,75],fl:[0,17,10,75],hr:[86,4,20],hl:[86,4,20],e:[-1,0,.5],g:[1,1],d:.75,p:.2});
 const tip=Q({h:[36,90],t:-60,c:-16,n:-6,fr:[0,11,12,18],fl:[0,11,12,18],e:[-.3,.1,1],d:.8,p:.25},bear);
 const lunge=Q({h:[-20,57],t:85,fl:[10,7,8,0],fr:[-61,17,10,74],hr:[30,117,15],hl:[-26,108,27],e:[-.6,-1,.35],d:.75,p:.12});
+/* Rückenlage: Kopf bei -x, Bauch nach oben */
+const lie=Q({h:[0,14],t:180,c:0,fr:[39,7,10,0],fl:[39,7,10,0],hr:[4,4,25],hl:[4,4,25],e:[0,.3,1],g:[1,1],d:1.1,p:.4});
+const bug=Q({fr:[43,60,10,-75],fl:[43,60,10,-75],hr:[-50,71,17],hl:[-50,71,17],e:[.9,.4,.3],g:[0,0],d:1.2,p:.3},lie);
+/* Vierfüßler auf den Knien */
+const four=Q({h:[0,51],t:11,c:0,n:6,fr:[-42,8,10,150],fl:[-42,8,10,150],hr:[50,4,19],hl:[50,4,19],e:[-.8,-.5,.4],g:[1,1],d:1.2,p:.3});
 const X=window.UEB={
+cat:{az:62,k:[Q({c:-20,n:-26,d:1.7,p:.5},four),Q({c:14,n:22,d:1.7,p:.5},four)]},
+tilt:{az:68,k:[Q({c:9,h:[0,15],d:1.5,p:.5},lie),Q({c:-9,h:[1,14],d:1.5,p:1.1},lie)]},
+bridge:{az:66,k:[lie,Q({h:[-4,33],t:203,n:-20,p:.9},lie)]},
+dead:{az:60,k:[bug,Q({fr:[86,24,10,-70],hl:[-104,24,19]},bug),bug,Q({fl:[86,24,10,-70],hr:[-104,24,19]},bug)]},
+bird:{az:60,k:[four,Q({fr:[-88,55,9,92],hl:[106,66,19],g:[1,0],p:.9},four),four,Q({fl:[-88,55,9,92],hr:[106,66,19],g:[0,1],p:.9},four)]},
 lunge:{az:38,sp:0.95,k:[lunge,Q({h:[8,96.3],t:92,c:-4,fr:[38,60,9,18],hr:[-20,104,28],hl:[26,130,10],d:.7,p:.22},lunge)]},
 walk:{az:14,sp:1.42,k:[Q({d:.7,p:.25}),fold,w1,w2,Q({d:.35},plank),low,plank,Q({hr:[101,4,20],hl:[80,4,20]},w2),w1,Q({d:.35},fold)]},
 dive:{az:58,sp:1.06,k:[dog,plank,low,plank]},
@@ -86,7 +96,7 @@ function cam(ex,asp,pad){const key='c'+(pad||0)+asp.toFixed(2);if(ex[key])return
  return ex[key]={V:[r[0],u[0],b[0],0,r[1],u[1],b[1],0,r[2],u[2],b[2],0,...d,1],P:[sx,0,0,0,0,sy,0,0,0,0,A,-1,0,0,Bz,0],D}}
 
 /* Arbeitende Muskeln je Übung, Nummern wie in body.js */
-const MU={lunge:[7,6,2],walk:[1,3,4,2],dive:[1,3,4],rdl:[8,6,5],squat:[7,6,2],bear:[3,2,7],march:[7,2],roll:[8,5],hip:[7],stretch:[8,9,5]};
+const MU={lunge:[7,6,2],walk:[1,3,4,2],dive:[1,3,4],rdl:[8,6,5],squat:[7,6,2],bear:[3,2,7],march:[7,2],roll:[8,5],hip:[7,6],cat:[5,2],tilt:[2,6],bridge:[6,8,2],dead:[2],bird:[6,5,2],stretch:[8,9,5]};
 window.MUSKEL=['','Brust','Rumpf','Schultern','Trizeps','Rücken','Gesäß','Oberschenkel vorn','Oberschenkel hinten','Waden'];window.UEBMUSKEL=MU;
 const SK=`#version 300 es
 precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in float c;layout(location=3)in vec4 bi;layout(location=4)in vec4 bw;layout(location=5)in vec2 gi;layout(location=6)in vec2 gw;

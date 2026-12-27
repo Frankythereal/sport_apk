@@ -19,6 +19,7 @@ object DashLayout {
     val all = linkedMapOf(
         "progress" to "📊 Fortschritt (Schritte der Woche)",
         "morning" to "☀️ Morgensport",
+        "back" to "🪑 Rücken & Haltung",
         "rings" to "🎯 Dein Tag in Ringen",
         "timeline" to "🕒 Dein Tag 0–24 Uhr",
         "recovery" to "🔋 Erholung & Puls",
@@ -33,9 +34,9 @@ object DashLayout {
 
     fun order(): List<String> {
         val saved = Repo.dashOrder.split(',').filter { it in all.keys }
-        // Neue Kacheln, die es in der gespeicherten Liste noch nicht gibt: „progress“ und „morning“ nach vorn, sonst hinten anhängen
+        // Neue Kacheln, die es in der gespeicherten Liste noch nicht gibt: „progress“, „morning“ und „back“ nach vorn, sonst hinten anhängen
         val missing = all.keys.filter { it !in saved }
-        val front = setOf("progress", "morning")
+        val front = setOf("progress", "morning", "back")
         return missing.filter { it in front } + saved + missing.filter { it !in front }
     }
 

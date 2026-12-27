@@ -29,9 +29,10 @@ import java.util.Calendar
 /** Fortschritt beim Morgensport. */
 object MorningStats {
     const val ID_PREFIX = "morning_"
+    const val BACK_PREFIX = "back_"
 
-    fun days(sessions: List<Session>): Set<Long> =
-        sessions.filter { it.id.startsWith(ID_PREFIX) }.map { Calc.dayStart(it.start) }.toSet()
+    fun days(sessions: List<Session>, prefix: String = ID_PREFIX): Set<Long> =
+        sessions.filter { it.id.startsWith(prefix) }.map { Calc.dayStart(it.start) }.toSet()
 
     /** Tage in Folge; heute zählt mit, sobald es geschafft ist. */
     fun streak(days: Set<Long>, today: Long): Int {

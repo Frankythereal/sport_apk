@@ -45,14 +45,23 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * Figur und Timer laufen als lokale Seite (assets/morgensport), gespeichert wird hier in der App.
  */
 object Morning {
-    const val TITLE = "Morgensport"
-    private const val ID_PREFIX = MorningStats.ID_PREFIX
+    const val MORNING = "morgen"
+    const val BACK = "ruecken"
     /** Kürzer geübte Runden werden nicht gespeichert */
     private const val MIN_SECONDS = 180
     /** Ohne Pulssensor: vorsichtig geschätzter Mehrverbrauch über dem Grundumsatz in kcal je kg und Stunde */
     private const val NET_MET = 4.0
+    private const val NET_MET_BACK = 1.8
 
     val open = MutableStateFlow(false)
+
+    /** Gewähltes Training: [MORNING] oder [BACK] */
+    @Volatile var program: String = MORNING
+
+    fun show(which: String) {
+        program = which
+        open.value = true
+    }
 
     /** Stand der Seite – übersteht z. B. das Drehen des Handys */
     @Volatile var pageState: String = ""
@@ -76,18 +85,19 @@ object Morning {
 
     /** Speichert die Runde (wenn lang genug) und setzt alles zurück. Liefert die ID des Trainings. */
     @Synchronized
-    fun finish(): String? {
+    fun finish(complete: Boolean = false): String? {
+        val back = program == BACK
         val list = ArrayList(samples)
-        val s = if (seconds < MIN_SECONDS || start == 0L) null else Session(
-            id = ID_PREFIX + start,
-            type = SessionType.GYM,
-            title = TITLE,
+        val s = if (seconds < (if (complete) 60 else MIN_SECONDS) || start == 0L) null else Session(
+            id = (if (back) MorningStats.BACK_PREFIX else MorningStats.ID_PREFIX) + start,
+            type = if (back) SessionType.OTHER else SessionType.GYM,
+            title = if (back) "Rücken & Haltung" else "Morgensport",
             start = start,
             end = lastTick,
             source = SOURCE_SENSOR,
             samples = list,
             kcal = if (list.size > 60) Calc.sessionKcal(list, Repo.profile.value)
-            else NET_MET * Repo.profile.value.weightKg * seconds / 3600.0,
+            else (if (back) NET_MET_BACK else NET_MET) * Repo.profile.value.weightKg * seconds / 3600.0,
             note = if (list.size > 60) "" else "Kalorien geschätzt, mit Pulssensor wird es noch genauer",
         )
         samples.clear(); start = 0L; lastTick = 0L; seconds = 0; pageState = ""
@@ -112,7 +122,7 @@ fun MorningTile() {
     var edit by remember { mutableStateOf(false) }
     if (edit) MorningReminderDialog(onDismiss = { edit = false })
 
-    Tile(Modifier.fillMaxWidth().padding(bottom = 12.dp), title = "Morgensport", onClick = { Morning.open.value = true }) {
+    Tile(Modifier.fillMaxWidth().padding(bottom = 12.dp), title = "Morgensport", onClick = { Morning.show(Morning.MORNING) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(Cheer.image(today)), null, Modifier.size(width = 96.dp, height = 116.dp), contentScale = ContentScale.Fit)
             Spacer(Modifier.width(14.dp))
@@ -133,7 +143,7 @@ fun MorningTile() {
                 Hint(Cheer.streak(MorningStats.streak(days, today), done), Modifier.padding(top = 5.dp))
             }
         }
-        if (!done) Button(onClick = { Morning.open.value = true }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+        if (!done) Button(onClick = { Morning.show(Morning.MORNING) }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
             Text("LOS GEHT'S  ▶", fontWeight = FontWeight.SemiBold)
         }
         FilledTonalButton(onClick = { edit = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -142,7 +152,37 @@ fun MorningTile() {
     }
 }
 
-/** Global: Morgensport bildschirmfüllend anzeigen. */
+/** Kachel „Rücken & Haltung“: Ausgleich zu viel Sitzen, gegen Hohlkreuz. */
+@Composable
+fun BackTile() {
+    val sessions by Repo.sessions.collectAsState()
+    val today = Calc.dayStart(System.currentTimeMillis())
+    val days = remember(sessions) { MorningStats.days(sessions, MorningStats.BACK_PREFIX) }
+    val n = (0..6).count { Calc.addDays(today, -it) in days }
+    Tile(Modifier.fillMaxWidth().padding(bottom = 12.dp), title = "Rücken & Haltung", onClick = { Morning.show(Morning.BACK) }) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(painterResource(R.drawable.ruecken), null, Modifier.size(width = 120.dp, height = 84.dp), contentScale = ContentScale.Crop)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    BigNumber("10", size = 30, color = Accent)
+                    Caps("Minuten", Modifier.padding(start = 6.dp, bottom = 6.dp))
+                }
+                Text("Dein Ausgleich zum Sitzen, gut gegen Hohlkreuz", style = MaterialTheme.typography.bodyMedium, color = Ef.Text)
+                Hint(
+                    when {
+                        today in days -> "Heute geschafft, dein Rücken sagt danke!"
+                        n > 0 -> "${n}× in den letzten 7 Tagen, stark!"
+                        else -> "Dein Rücken freut sich auf dich."
+                    },
+                    Modifier.padding(top = 4.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Global: Training bildschirmfüllend anzeigen. */
 @Composable
 fun MorningHost() {
     val open by Morning.open.collectAsState()
@@ -158,7 +198,7 @@ private fun MorningPlayer() {
         if (!Morning.open.value) return
         val id = Morning.finish()
         Morning.open.value = false
-        if (id != null) Toast.makeText(ctx, "Super! Dein Morgensport ist gespeichert", Toast.LENGTH_SHORT).show()
+        if (id != null) Toast.makeText(ctx, "Super! Dein Training ist gespeichert", Toast.LENGTH_SHORT).show()
     }
 
     val web = remember {
@@ -182,11 +222,12 @@ private fun MorningPlayer() {
                 @JavascriptInterface fun load(): String = Morning.pageState
                 @JavascriptInterface fun bpm(): Int = Morning.bpm()
                 @JavascriptInterface fun progress(seconds: Int, state: String) = Morning.tick(seconds, state)
-                @JavascriptInterface fun finished(seconds: Int) {
-                    view.post {
-                        val id = Morning.finish()
-                        if (id != null) Toast.makeText(ctx, "Stark! Dein Morgensport ist gespeichert ✓", Toast.LENGTH_LONG).show()
-                    }
+                @JavascriptInterface fun start(): String = Morning.program
+                @JavascriptInterface fun program(name: String) { Morning.program = name }
+                @JavascriptInterface fun finished(seconds: Int, complete: Boolean) {
+                    // Gleich hier abschließen, damit ein Wechsel des Trainings danach sauber neu beginnt
+                    val id = Morning.finish(complete)
+                    if (id != null) view.post { Toast.makeText(ctx, "Stark! Dein Training ist gespeichert ✓", Toast.LENGTH_LONG).show() }
                 }
                 @JavascriptInterface fun close() { view.post { leave() } }
             }, "EnduroFit")
