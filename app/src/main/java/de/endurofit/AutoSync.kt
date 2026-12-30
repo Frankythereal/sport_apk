@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Holt bei jedem Öffnen der App (auch beim Zurückkehren aus dem Hintergrund) die neuesten Daten:
- * erst Health Connect, dann Polar direkt. Höchstens einmal pro Minute.
+ * erst Health Connect, dann Polar direkt. Höchstens einmal pro Minute. Danach geht der neue Stand an Klaus.
  */
 object AutoSync {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -44,6 +44,7 @@ object AutoSync {
             lastRun.value = System.currentTimeMillis()
             running.value = false
             de.endurofit.widget.Widgets.updateAll(appCtx)
+            de.endurofit.klaus.KlausSync.sync(appCtx)
         }
     }
 }

@@ -37,7 +37,7 @@
     <uses-permission android:name="android.permission.health.READ_BODY_FAT" />
     <uses-permission android:name="android.permission.health.READ_EXERCISE_ROUTES" />
 
-    <!-- Internet für Karte und Essensfoto-Analyse -->
+    <!-- Internet für Karte und Essensfoto-Analyse, Heimnetz für Klaus (dort HTTP, der Inhalt ist selbst verschlüsselt: klaus/KlausSync.kt) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
@@ -54,6 +54,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.EnduroFit">
 
         <activity

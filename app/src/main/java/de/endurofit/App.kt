@@ -43,6 +43,14 @@ class App : Application() {
         appScope.launch {
             Repo.supps.drop(1).debounce(1000).collect { de.endurofit.supp.SuppReminders.schedule(this@App) }
         }
+        // Neues an Klaus schicken, wenn du etwas einträgst (nur gekoppelt und im WLAN)
+        de.endurofit.klaus.KlausSync.init(this)
+        de.endurofit.klaus.KlausWorker.planen(this)
+        appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            kotlinx.coroutines.flow.merge(
+                Repo.water, Repo.food, Repo.steps, Repo.recovery, Repo.dayHr, Repo.goals, Repo.sessions, Repo.sleep, Repo.weights, Repo.profile,
+            ).drop(10).debounce(15_000).collect { de.endurofit.klaus.KlausSync.sync(this@App) }
+        }
         // Kartendienst (OpenStreetMap) braucht eine Kennung und einen Zwischenspeicher
         org.osmdroid.config.Configuration.getInstance().apply {
             userAgentValue = packageName
@@ -100,8 +108,9 @@ class PrivacyActivity : ComponentActivity() {
                         Text(
                             "EnduroFit liest aus Health Connect nur deine Trainings, Pulsdaten und " +
                                 "Kalorien (z. B. von Polar Flow), um sie in der App auszuwerten. " +
-                                "Alle Daten bleiben ausschließlich auf deinem Handy und werden " +
-                                "nirgendwohin gesendet.",
+                                "Die Daten bleiben auf deinem Handy. Nur wenn du die App mit Klaus koppelst, gehen " +
+                                "Tageswerte, Trainings, Essen und Ziele verschlüsselt an deinen eigenen Rechner im Heimnetz, " +
+                                "und nur wenn du ein Essensfoto erkennen lässt, geht dieses Foto an Claude.",
                             Modifier.padding(top = 12.dp)
                         )
                         Button(onClick = { finish() }, modifier = Modifier.padding(top = 24.dp)) { Text("OK") }

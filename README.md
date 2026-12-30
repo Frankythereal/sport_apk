@@ -17,6 +17,7 @@ Eigene Android-Fitness-App für Hard Enduro und Gym.
 - **Trinken** protokollieren
 - **Ziele** mit gesunden Standardwerten (Schritte, Wasser, Eiweiß, Schlaf, Kalorienbilanz, 150 aktive Minuten + 2× Kraft pro Woche)
 - **Analyse** für Woche, Monat und 3 Monate: Kaloriendiagramm, Aufteilung des Verbrauchs, Aktivitäten, Ziele, Schlaf und Tagesliste
+- **Klaus**: einmal koppeln, danach gehen Tageswerte, Trainings, Essen und Ziele im Heim-WLAN verschlüsselt an den eigenen Rechner
 - Export als CSV (Trainings, Pulsdaten, Ernährung)
 
 **Installation**

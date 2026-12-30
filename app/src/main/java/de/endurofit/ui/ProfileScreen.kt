@@ -172,6 +172,8 @@ fun ProfileScreen(onOpenSession: (String) -> Unit = {}) {
 
         FoodAiSettings()
 
+        KlausSettings()
+
         SectionCard("📤 Export", collapsible = true, startOpen = false, subtitle = "CSV für Excel") {
             Hint("Als CSV-Datei, die sich in Excel oder Google Tabellen öffnen lässt.")
             Spacer(Modifier.height(8.dp))
@@ -188,7 +190,7 @@ fun ProfileScreen(onOpenSession: (String) -> Unit = {}) {
             Text("• Reißt die Verbindung ab, verbindet sich die App automatisch neu.")
         }
         OutlinedButton(onClick = { Nav.onboarding.value = true }, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) { Text("🧭 Einrichtung erneut starten") }
-        Hint("EnduroFit · alle Daten bleiben auf deinem Handy", Modifier.padding(bottom = 24.dp))
+        Hint("EnduroFit · deine Daten bleiben auf deinem Handy und, wenn du koppelst, bei Klaus im Heimnetz", Modifier.padding(bottom = 24.dp))
     }
 }
 
